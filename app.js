@@ -15,8 +15,7 @@ const app = createApp({
             // Array to store the IDs of lessons added to the cart
             cart: [],
 
-            // Array containing 10 after-school lessons
-            // Each lesson has a unique ID and 5 available spaces
+            // Array containing 10 after-school lessons and each lesson has a unique ID and 5 available spaces
             lessons: [
                 {
                     id: 1001,
@@ -102,23 +101,26 @@ const app = createApp({
        };
     },
 
-    // Methods used by Vue application
-    methods: {
+   // Methods used by the Vue application
+methods: {
 
-        // Add a lesson to the shopping cart
-        addToCart(lesson) {
+    // Add a lesson to the shopping cart
+    addToCart(lesson) {
+        if (lesson.space > 0) {
 
-            // Check that the lesson has available spaces
-            if (lesson.space > 0) {
+            // Add the lesson ID to the cart
+            this.cart.push(lesson.id);
 
-                // Add the lesson ID to the cart array
-                this.cart.push(lesson.id);
-
-                // Reduce the available spaces by one
-                lesson.space--;
-            }
+            // Reduce available spaces by one
+            lesson.space--;
         }
+    },
+
+    // Check if the lesson has available spaces
+    canAddToCart(lesson) {
+        return lesson.space > 0;
     }
+}
 });
 
 // Mount Vue application to the app div in index.html

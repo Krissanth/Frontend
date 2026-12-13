@@ -51,12 +51,14 @@
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: £{{ lesson.price }}</p>
                     <p>Spaces: {{ lesson.space }}</p>
-                    <!-- Button to add a lesson to the shopping cart -->
-                    <button v-on:click="addToCart(lesson)">
+
+                    <!-- Button to add a lesson to the shopping cart and disable button when out of spaces-->
+                    <button v-on:click="addToCart(lesson)" v-bind:disabled="!canAddToCart(lesson)">
                         Add to Cart
                     </button>
 
                 </div>
+
 
             </div>
         </main>
