@@ -14,6 +14,8 @@ const app = createApp({
 
             // Array to store the IDs of lessons added to the cart
             cart: [],
+            // Controls whether the shopping cart page is displayed
+            displayCart: false,
 
             // Array containing 10 after-school lessons and each lesson has a unique ID and 5 available spaces
             lessons: [
@@ -98,31 +100,56 @@ const app = createApp({
                     icon: "fa-solid fa-earth-europe"
                 }
             ]
-       };
+        };
     },
+    // Computed properties used by the Vue application
+    computed: {
 
-   // Methods used by the Vue application
-methods: {
-
-    // Add a lesson to the shopping cart
-    addToCart(lesson) {
-        if (lesson.space > 0) {
-
-            // Add the lesson ID to the cart
-            this.cart.push(lesson.id);
-
-            // Reduce available spaces by one
-            lesson.space--;
+        // Return the total number of items in the cart
+        numberOfItems() {
+            return this.cart.length;
         }
     },
 
-    // Check if the lesson has available spaces
-    canAddToCart(lesson) {
-        return lesson.space > 0;
+    // Methods used by the Vue application
+    methods: {
+
+        // Add a lesson to the shopping cart
+        addToCart(lesson) {
+            if (lesson.space > 0) {
+
+                // Add the lesson ID to the cart
+                this.cart.push(lesson.id);
+
+                // Reduce available spaces by one
+                lesson.space--;
+            }
+        },
+
+        // Check if the lesson has available spaces
+        canAddToCart(lesson) {
+            return lesson.space > 0;
+        },
+
+        // Switch between the lessons page and shopping cart
+        toggleCart() {
+            this.displayCart = !this.displayCart;
+        },
+
+        // Count how many spaces of a lesson are in the cart
+        cartCount(lesson) {
+            let count = 0;
+
+            for (let i = 0; i < this.cart.length; i++) {
+                if (this.cart[i] === lesson.id) {
+                    count++;
+                }
+            }
+
+            return count;
+        }
     }
-}
 });
 
-// Mount Vue application to the app div in index.html
+// Mount the Vue application to the app div in index.html
 app.mount("#app");
-

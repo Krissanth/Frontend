@@ -28,13 +28,17 @@
             <h1>{{ siteName }}</h1>
             <p>Discover and book after-school lessons</p>
 
-            <!-- Display number of items in the cart -->
-            <p>Cart items: {{ cart.length }}</p>
+            <!-- Display the number of items in the cart and button to switch between the lessons and shopping cart pages -->
+            <button v-on:click="toggleCart" v-bind:disabled="numberOfItems === 0 && !displayCart">
+                Shopping Cart ({{ numberOfItems }})
+            </button>
+
         </header>
 
 
-        <!-- Main lesson section -->
-        <main>
+        <!-- Main lesson section displayed when the cart is closed -->
+        <main v-if="!displayCart">
+
             <h2>Available Lessons</h2>
 
             <div class="lesson-container">
@@ -61,12 +65,43 @@
 
 
             </div>
+
+        </main>
+
+        <!-- Shopping cart section displayed when the cart is open -->
+        <main v-else>
+
+            <h2>Shopping Cart</h2>
+
+            <!-- Loop through the lessons -->
+            <div v-for="lesson in lessons" v-bind:key="lesson.id">
+
+                <!-- Only display lessons that are in the cart -->
+                <div class="lesson-card" v-if="cartCount(lesson) > 0">
+
+                    <!-- Display lesson information -->
+                    <i v-bind:class="lesson.icon"></i>
+
+                    <h3>{{ lesson.topic }}</h3>
+
+                    <p>Location: {{ lesson.location }}</p>
+                    <p>Price: £{{ lesson.price }}</p>
+                    <p>Quantity: {{ cartCount(lesson) }}</p>
+
+                </div>
+
+            </div>
+
         </main>
 
     </div>
 
-    <!-- Link to JavaScript file -->
+    <!-- Link to the JavaScript file -->
     <script src="app.js"></script>
+
+
+
+
 
 </body>
 
