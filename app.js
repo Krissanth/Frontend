@@ -16,6 +16,11 @@ const app = createApp({
             cart: [],
             // Controls whether the shopping cart page is displayed
             displayCart: false,
+            // Store the selected attribute for sorting lessons
+            sortBy: "topic",
+
+            // Store the selected sorting order
+            sortOrder: "ascending",
 
             // Array containing 10 after-school lessons and each lesson has a unique ID and 5 available spaces
             lessons: [
@@ -108,8 +113,45 @@ const app = createApp({
         // Return the total number of items in the cart
         numberOfItems() {
             return this.cart.length;
+        },
+
+        // Sort lessons using the selected attribute and order
+        sortedLessons() {
+
+            // Create a copy of the lessons array
+            let lessons = this.lessons.slice();
+
+            // Get the selected sorting options
+            let sortBy = this.sortBy;
+            let sortOrder = this.sortOrder;
+
+            // Compare lessons and sort them into the selected order
+            lessons.sort(function (a, b) {
+
+                if (a[sortBy] < b[sortBy]) {
+                    if (sortOrder === "ascending") {
+                        return -1;
+                    } else {
+                        return 1;
+                    }
+                }
+
+                if (a[sortBy] > b[sortBy]) {
+                    if (sortOrder === "ascending") {
+                        return 1;
+                    } else {
+                        return -1;
+                    }
+                }
+
+                // Keep the same order if both values are equal
+                return 0;
+            });
+
+            return lessons;
         }
     },
+
 
     // Methods used by the Vue application
     methods: {

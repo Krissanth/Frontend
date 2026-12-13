@@ -41,10 +41,34 @@
 
             <h2>Available Lessons</h2>
 
+            <!-- Sorting options for the lesson list -->
+            <div class="sort-options">
+
+                <!-- Select the attribute to sort by -->
+                <label for="sortBy">Sort by:</label>
+
+                <select id="sortBy" v-model="sortBy">
+                    <option value="topic">Subject</option>
+                    <option value="location">Location</option>
+                    <option value="price">Price</option>
+                    <option value="space">Available Spaces</option>
+                </select>
+
+                <!-- Select the sorting order -->
+                <label for="sortOrder">Order:</label>
+
+                <select id="sortOrder" v-model="sortOrder">
+                    <option value="ascending">Ascending</option>
+                    <option value="descending">Descending</option>
+                </select>
+
+            </div>
+
             <div class="lesson-container">
 
-                <!-- Loop through the lessons array using v-for -->
-                <div class="lesson-card" v-for="lesson in lessons" v-bind:key="lesson.id">
+
+                <!-- Loop through the sorted lessons array using v-for -->
+                <div class="lesson-card" v-for="lesson in sortedLessons" v-bind:key="lesson.id">
 
                     <!-- Display icon for each lesson -->
                     <i v-bind:class="lesson.icon"></i>
