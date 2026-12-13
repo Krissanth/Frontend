@@ -147,9 +147,32 @@ const app = createApp({
             }
 
             return count;
+        },
+
+        // Remove one lesson from the shopping cart
+        removeFromCart(lesson) {
+
+            // Find the position of the lesson ID in the cart
+            let index = this.cart.indexOf(lesson.id);
+
+            // Check that the lesson exists in the cart
+            if (index !== -1) {
+
+                // Remove one copy of the lesson ID
+                this.cart.splice(index, 1);
+
+                // Restore one available space
+                lesson.space++;
+
+                // Return to the lessons page if the cart is empty
+                if (this.cart.length === 0) {
+                    this.displayCart = false;
+                }
+            }
         }
     }
 });
+
 
 // Mount the Vue application to the app div in index.html
 app.mount("#app");

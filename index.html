@@ -87,6 +87,10 @@
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: £{{ lesson.price }}</p>
                     <p>Quantity: {{ cartCount(lesson) }}</p>
+                    <!-- Button to remove one lesson from the shopping cart -->
+                    <button v-on:click="removeFromCart(lesson)">
+                        Remove
+                    </button>
 
                 </div>
 
