@@ -12,6 +12,9 @@ const app = createApp({
             // Website Name
             siteName: "After School Activities",
 
+            // Array to store the IDs of lessons added to the cart
+            cart: [],
+
             // Array containing 10 after-school lessons
             // Each lesson has a unique ID and 5 available spaces
             lessons: [
@@ -96,9 +99,28 @@ const app = createApp({
                     icon: "fa-solid fa-earth-europe"
                 }
             ]
-        };
+       };
+    },
+
+    // Methods used by Vue application
+    methods: {
+
+        // Add a lesson to the shopping cart
+        addToCart(lesson) {
+
+            // Check that the lesson has available spaces
+            if (lesson.space > 0) {
+
+                // Add the lesson ID to the cart array
+                this.cart.push(lesson.id);
+
+                // Reduce the available spaces by one
+                lesson.space--;
+            }
+        }
     }
 });
 
-// Mount the Vue application to the app div in index.html
+// Mount Vue application to the app div in index.html
 app.mount("#app");
+

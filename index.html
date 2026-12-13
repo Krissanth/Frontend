@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,11 @@
         <header>
             <h1>{{ siteName }}</h1>
             <p>Discover and book after-school lessons</p>
+
+            <!-- Display number of items in the cart -->
+            <p>Cart items: {{ cart.length }}</p>
         </header>
+
 
         <!-- Main lesson section -->
         <main>
@@ -36,9 +40,7 @@
             <div class="lesson-container">
 
                 <!-- Loop through the lessons array using v-for -->
-                <div class="lesson-card"
-                     v-for="lesson in lessons"
-                     v-bind:key="lesson.id">
+                <div class="lesson-card" v-for="lesson in lessons" v-bind:key="lesson.id">
 
                     <!-- Display icon for each lesson -->
                     <i v-bind:class="lesson.icon"></i>
@@ -49,6 +51,10 @@
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: £{{ lesson.price }}</p>
                     <p>Spaces: {{ lesson.space }}</p>
+                    <!-- Button to add a lesson to the shopping cart -->
+                    <button v-on:click="addToCart(lesson)">
+                        Add to Cart
+                    </button>
 
                 </div>
 
@@ -61,4 +67,5 @@
     <script src="app.js"></script>
 
 </body>
+
 </html>
