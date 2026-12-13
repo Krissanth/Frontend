@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website title -->
+    <title>After School Activities</title>
+
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome library for lesson icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+
+    <!-- Main Vue application -->
+    <div id="app">
+
+        <!-- Website header -->
+        <header>
+            <h1>{{ siteName }}</h1>
+            <p>Discover and book after-school lessons</p>
+        </header>
+
+        <!-- Main lesson section -->
+        <main>
+            <h2>Available Lessons</h2>
+
+            <div class="lesson-container">
+
+                <!-- Loop through the lessons array using v-for -->
+                <div class="lesson-card"
+                     v-for="lesson in lessons"
+                     v-bind:key="lesson.id">
+
+                    <!-- Display icon for each lesson -->
+                    <i v-bind:class="lesson.icon"></i>
+
+                    <!-- Display lesson information -->
+                    <h3>{{ lesson.topic }}</h3>
+
+                    <p>Location: {{ lesson.location }}</p>
+                    <p>Price: £{{ lesson.price }}</p>
+                    <p>Spaces: {{ lesson.space }}</p>
+
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="app.js"></script>
+
+</body>
+</html>
