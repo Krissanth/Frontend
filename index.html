@@ -116,7 +116,7 @@
                         Remove
                     </button>
 
-                  </div>
+                </div>
 
             </div>
 
@@ -128,18 +128,20 @@
                 <!-- Input field for the customer's name -->
                 <p>
                     <label for="name">Name:</label>
-                    <input type="text" id="name" v-model="order.name">
+                    <input type="text" id="name" v-model="order.name" placeholder="Letters only">
                 </p>
 
                 <!-- Input field for the customer's phone number -->
                 <p>
                     <label for="phone">Phone:</label>
-                    <input type="tel" id="phone" v-model="order.phone">
+                    <input type="tel" id="phone" v-model="order.phone" placeholder="Numbers only">
                 </p>
 
-                <!-- Checkout button temporarily disabled until validation is implemented -->
-                <button disabled>Checkout</button>
-
+                <!-- Button to submit the customer's order -->
+                <!-- Only enable checkout when the customer information is valid -->
+                <button v-on:click="submitOrder" v-bind:disabled="!canCheckout">
+                    Checkout
+                </button>
             </div>
 
         </main>

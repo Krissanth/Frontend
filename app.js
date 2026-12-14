@@ -21,11 +21,11 @@ const app = createApp({
 
             // Store the selected sorting order
             sortOrder: "ascending",
-// Store the customer's order information
-order: {
-    name: "",
-    phone: ""
-},
+            // Store the customer's order information
+            order: {
+                name: "",
+                phone: ""
+            },
             // Array containing 10 after-school lessons and each lesson has a unique ID and 5 available spaces
             lessons: [
                 {
@@ -118,7 +118,18 @@ order: {
         numberOfItems() {
             return this.cart.length;
         },
+        // Check that the customer's name and phone number are valid
+        canCheckout() {
 
+            // Check that the name contains letters only
+            let validName = /^[A-Za-z]+$/.test(this.order.name);
+
+            // Check that the phone number contains numbers only
+            let validPhone = /^[0-9]+$/.test(this.order.phone);
+
+            // Only allow checkout when all requirements are met
+            return validName && validPhone && this.cart.length > 0;
+        },
         // Sort lessons using the selected attribute and order
         sortedLessons() {
 
@@ -214,6 +225,27 @@ order: {
                 if (this.cart.length === 0) {
                     this.displayCart = false;
                 }
+            }
+        },
+
+        // Submit the customer's order
+        submitOrder() {
+
+            // Check that the order information is valid
+            if (this.canCheckout) {
+
+                // Display an order confirmation message
+                alert("Your order has been submitted successfully!");
+
+                // Empty the shopping cart
+                this.cart = [];
+
+                // Clear the customer's information
+                this.order.name = "";
+                this.order.phone = "";
+
+                // Return to the lessons page
+                this.displayCart = false;
             }
         }
     }
