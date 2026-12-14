@@ -1,6 +1,8 @@
-
 // Get createApp function from Vue
 const { createApp } = Vue;
+
+// Store the URL of the hosted backend server
+const BASE_URL = "https://m01001826-backend.onrender.com";
 
 // Create the Vue application
 const app = createApp({
@@ -26,91 +28,17 @@ const app = createApp({
                 name: "",
                 phone: ""
             },
-            // Array containing 10 after-school lessons and each lesson has a unique ID and 5 available spaces
-            lessons: [
-                {
-                    id: 1001,
-                    topic: "Mathematics",
-                    location: "Hendon",
-                    price: 50,
-                    space: 5,
-                    icon: "fa-solid fa-calculator"
-                },
-                {
-                    id: 1002,
-                    topic: "English",
-                    location: "Wembley",
-                    price: 45,
-                    space: 5,
-                    icon: "fa-solid fa-book"
-                },
-                {
-                    id: 1003,
-                    topic: "Computer Science",
-                    location: "Colindale",
-                    price: 70,
-                    space: 5,
-                    icon: "fa-solid fa-laptop-code"
-                },
-                {
-                    id: 1004,
-                    topic: "Physics",
-                    location: "Finchley",
-                    price: 60,
-                    space: 5,
-                    icon: "fa-solid fa-atom"
-                },
-                {
-                    id: 1005,
-                    topic: "Chemistry",
-                    location: "Barnet",
-                    price: 55,
-                    space: 5,
-                    icon: "fa-solid fa-flask"
-                },
-                {
-                    id: 1006,
-                    topic: "Biology",
-                    location: "Edgware",
-                    price: 40,
-                    space: 5,
-                    icon: "fa-solid fa-dna"
-                },
-                {
-                    id: 1007,
-                    topic: "Football",
-                    location: "Hendon",
-                    price: 35,
-                    space: 5,
-                    icon: "fa-solid fa-futbol"
-                },
-                {
-                    id: 1008,
-                    topic: "Music",
-                    location: "Camden",
-                    price: 65,
-                    space: 5,
-                    icon: "fa-solid fa-music"
-                },
-                {
-                    id: 1009,
-                    topic: "Art",
-                    location: "Brent Cross",
-                    price: 30,
-                    space: 5,
-                    icon: "fa-solid fa-palette"
-                },
-                {
-                    id: 1010,
-                    topic: "Geography",
-                    location: "Golders Green",
-                    price: 45,
-                    space: 5,
-                    icon: "fa-solid fa-earth-europe"
-                }
-            ]
+
+            // Array to store lessons retrieved from the backend
+            lessons: []
         };
     },
+
+    // Retrieve lessons when the Vue application is created
+    created() {
+        this.fetchData();
+    },
+
     // Computed properties used by the Vue application
     computed: {
 
@@ -170,7 +98,33 @@ const app = createApp({
 
     // Methods used by the Vue application
     methods: {
+        // Retrieve all lessons from the backend server
+        async fetchData() {
 
+            try {
+
+                // Create the URL for the GET request
+                const url = BASE_URL + "/lessons";
+
+                // Fetch lesson data from the backend
+                let response = await fetch(url);
+
+                // Check that the request was successful
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve lessons!");
+                }
+
+                // Store the returned lesson data in the lessons array
+                this.lessons = await response.json();
+
+            } catch (err) {
+
+                // Display an error if the lessons cannot be retrieved
+                console.log("Error retrieving lessons: " + err.message);
+                alert("Unable to load lessons. Please refresh the page.");
+
+            }
+        },
         // Add a lesson to the shopping cart
         addToCart(lesson) {
             if (lesson.space > 0) {
