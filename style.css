@@ -1,11 +1,10 @@
-
-/* General website font and spacing */
+/* Website font and spacing */
 body {
     font-family: Arial, sans-serif;
     margin: 20px;
 }
 
-/* Centre  main heading */
+/* Centre main heading */
 h1 {
     text-align: center;
 }
