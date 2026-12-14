@@ -16,15 +16,19 @@ const app = createApp({
 
             // Array to store the IDs of lessons added to the cart
             cart: [],
+
             // Controls whether the shopping cart page is displayed
             displayCart: false,
+
             // Controls whether an order is currently being submitted
             isSubmitting: false,
+
             // Store the selected attribute for sorting lessons
             sortBy: "topic",
 
             // Store the selected sorting order
             sortOrder: "ascending",
+
             // Store the customer's order information
             order: {
                 name: "",
@@ -48,6 +52,7 @@ const app = createApp({
         numberOfItems() {
             return this.cart.length;
         },
+
         // Check that the customer's name and phone number are valid
         canCheckout() {
 
@@ -61,6 +66,7 @@ const app = createApp({
             return validName && validPhone && this.cart.length > 0 &&
                 !this.isSubmitting;
         },
+
         // Sort lessons using the selected attribute and order
         sortedLessons() {
 
@@ -101,6 +107,7 @@ const app = createApp({
 
     // Methods used by the Vue application
     methods: {
+
         // Retrieve the lesson image from the hosted backend
 getImage(lesson) {
     return BASE_URL + "/images/" + encodeURIComponent(lesson.image);
@@ -172,6 +179,7 @@ getImage(lesson) {
             if (this.isSubmitting) {
                 return;
             }
+
             // Find the position of the lesson ID in the cart
             let index = this.cart.indexOf(lesson.id);
 
@@ -190,6 +198,7 @@ getImage(lesson) {
                 }
             }
         },
+
         // Update the available spaces of a lesson in MongoDB
         async updateLesson(lesson) {
 
@@ -260,8 +269,10 @@ getImage(lesson) {
                     if (!response.ok) {
                         throw new Error("Unable to save order!");
                     }
+
                     // Record that the order has been saved
                     orderSaved = true;
+
                     // Update the available spaces for each purchased lesson
                     for (let i = 0; i < this.lessons.length; i++) {
 
@@ -272,6 +283,7 @@ getImage(lesson) {
                             await this.updateLesson(this.lessons[i]);
                         }
                     }
+                    
                     // Display an order confirmation message
                     alert("Your order has been submitted successfully!");
 
