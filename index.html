@@ -69,7 +69,10 @@
 
                 <!-- Loop through the sorted lessons array using v-for -->
                 <div class="lesson-card" v-for="lesson in sortedLessons" v-bind:key="lesson.id">
-
+<!-- Display the lesson photograph from the backend -->
+<img class="lesson-image"
+     v-bind:src="getImage(lesson)"
+     v-bind:alt="lesson.topic">
                     <!-- Display icon for each lesson -->
                     <i v-bind:class="lesson.icon"></i>
 

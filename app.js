@@ -101,6 +101,10 @@ const app = createApp({
 
     // Methods used by the Vue application
     methods: {
+        // Retrieve the lesson image from the hosted backend
+getImage(lesson) {
+    return BASE_URL + "/images/" + encodeURIComponent(lesson.image);
+},
         // Retrieve all lessons from the backend server
         async fetchData() {
 
