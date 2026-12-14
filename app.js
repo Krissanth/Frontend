@@ -18,6 +18,8 @@ const app = createApp({
             cart: [],
             // Controls whether the shopping cart page is displayed
             displayCart: false,
+            // Controls whether an order is currently being submitted
+isSubmitting: false,
             // Store the selected attribute for sorting lessons
             sortBy: "topic",
 
@@ -56,7 +58,8 @@ const app = createApp({
             let validPhone = /^[0-9]+$/.test(this.order.phone);
 
             // Only allow checkout when all requirements are met
-            return validName && validPhone && this.cart.length > 0;
+return validName && validPhone && this.cart.length > 0 &&
+    !this.isSubmitting;
         },
         // Sort lessons using the selected attribute and order
         sortedLessons() {
@@ -182,26 +185,72 @@ const app = createApp({
             }
         },
 
-        // Submit the customer's order
-        submitOrder() {
+       // Submit the customer's order
+async submitOrder() {
 
-            // Check that the order information is valid
-            if (this.canCheckout) {
+    // Check that the order information is valid
+    if (this.canCheckout) {
 
-                // Display an order confirmation message
-                alert("Your order has been submitted successfully!");
+        // Prevent multiple order submissions
+        this.isSubmitting = true;
 
-                // Empty the shopping cart
-                this.cart = [];
+        try {
 
-                // Clear the customer's information
-                this.order.name = "";
-                this.order.phone = "";
+            // Create an object containing the order information
+            let orderBody = {
+                name: this.order.name,
+                phone: this.order.phone,
+                lessonIDs: this.cart.slice(),
+                numberOfSpaces: this.cart.length
+            };
 
-                // Return to the lessons page
-                this.displayCart = false;
+            // Create the URL for the POST request
+            const url = BASE_URL + "/orders";
+
+            // Specify the POST request options
+            const options = {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(orderBody)
+            };
+
+            // Send the order to the backend server
+            let response = await fetch(url, options);
+
+            // Check that the order was saved successfully
+            if (!response.ok) {
+                throw new Error("Unable to save order!");
             }
+
+            // Display an order confirmation message
+            alert("Your order has been submitted successfully!");
+
+            // Empty the shopping cart
+            this.cart = [];
+
+            // Clear the customer's information
+            this.order.name = "";
+            this.order.phone = "";
+
+            // Return to the lessons page
+            this.displayCart = false;
+
+        } catch (err) {
+
+            // Display an error if the order cannot be saved
+            console.log("Error submitting order: " + err.message);
+            alert("Unable to submit order. Please try again.");
+
+        } finally {
+
+            // Allow another order to be submitted
+            this.isSubmitting = false;
+
         }
+    }
+}
     }
 });
 
