@@ -21,7 +21,11 @@ const app = createApp({
 
             // Store the selected sorting order
             sortOrder: "ascending",
-
+// Store the customer's order information
+order: {
+    name: "",
+    phone: ""
+},
             // Array containing 10 after-school lessons and each lesson has a unique ID and 5 available spaces
             lessons: [
                 {

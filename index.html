@@ -116,7 +116,29 @@
                         Remove
                     </button>
 
-                </div>
+                  </div>
+
+            </div>
+
+            <!-- Checkout section for entering customer information -->
+            <div class="checkout">
+
+                <h2>Checkout</h2>
+
+                <!-- Input field for the customer's name -->
+                <p>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" v-model="order.name">
+                </p>
+
+                <!-- Input field for the customer's phone number -->
+                <p>
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" v-model="order.phone">
+                </p>
+
+                <!-- Checkout button temporarily disabled until validation is implemented -->
+                <button disabled>Checkout</button>
 
             </div>
 
